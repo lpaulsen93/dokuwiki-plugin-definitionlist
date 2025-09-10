@@ -33,9 +33,7 @@
  * @author     Gabriel Birke <birke@d-scribe.de>
  */
 
-if (!defined('DOKU_INC')) define('DOKU_INC',realpath(dirname(__FILE__).'/../../').'/');
-if (!defined('DOKU_PLUGIN')) define('DOKU_PLUGIN',DOKU_INC.'lib/plugins/');
-require_once(DOKU_PLUGIN.'syntax.php');
+use dokuwiki\Extension\SyntaxPlugin;
 
 /**
  * Settings:
@@ -50,7 +48,7 @@ if (!defined('DL_DD')) define('DL_DD', ':'); // character to indicate a definiti
 /**
  *
  */
-class syntax_plugin_definitionlist extends DokuWiki_Syntax_Plugin {
+class syntax_plugin_definitionlist extends SyntaxPlugin {
 
     protected $stack = array();    // stack of currently open definition list items - used by handle() method
 
